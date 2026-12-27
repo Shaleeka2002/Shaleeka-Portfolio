@@ -1,22 +1,218 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Shaleeka Rashadi Bandara — UI/UX Designer portfolio."
-    />
-    <title>Shaleeka | UI/UX Designer</title>
-    
-    <meta property="og:title" content="Shaleeka | UI/UX Designer">
-    <script defer src="./script.js"></script>
-    <link rel="stylesheet" href="./style.css">
-  </head>
-  <body>
-    
-    <div id="root"></div>
-    
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shaleeka Rashadi Bandara — UI/UX Designer portfolio.">
+  <meta property="og:title" content="Shaleeka | UI/UX Designer">
+  <title>Shaleeka | UI/UX Designer</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./script.js"></script>
+</head>
+<body>
+
+  <!-- Inline icons (use currentColor, so they always match the surrounding text colour) and
+       the seasonal recolour filters. The filters turn strongly red pixels into the season hue. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h3l1.4 4-2 1.3a11 11 0 0 0 5.2 5.2l1.3-2 4 1.4v3a2.5 2.5 0 0 1-2.7 2.5C10.5 18.5 5.5 13.5 4.1 6.2A2.5 2.5 0 0 1 6.6 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-dot" viewBox="0 0 22 20"><circle cx="11" cy="10" r="6" style="fill:var(--bg-2)" stroke="currentColor" stroke-width="2"/><circle cx="11" cy="10" r="2.6" fill="currentColor"/></symbol>
+    <symbol id="i-behance" viewBox="0 0 24 24"><path d="M3 6h6.2a3 3 0 0 1 0 6H3V6Zm0 6h7a3.2 3.2 0 0 1 0 6.4H3V12ZM14 7.5h7M17.5 18c-2.2 0-3.7-1.5-3.7-3.8s1.5-3.8 3.7-3.8 3.6 1.7 3.5 4H14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V16M8 7.8v.1M12 16v-5.5M12 13c0-1.7 1-2.7 2.5-2.7S17 11.3 17 13v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4 1.2-4-2-6-2.5m12 4.5v-3a2.6 2.6 0 0 0-.7-2c2.8-.3 5.7-1.4 5.7-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.9 5.4 3.2 5.4 3.2a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.8c0 4.8 2.9 5.9 5.7 6.2a2.6 2.6 0 0 0-.7 2v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <filter id="tint-winter" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="hueRotate" values="203" result="rot"/>
+      <feComponentTransfer in="rot" result="rotb"><feFuncR type="linear" slope="1.3"/><feFuncG type="linear" slope="1.3"/><feFuncB type="linear" slope="1.3"/></feComponentTransfer>
+      <!-- mask of the red outfit: dark reds (brightened first) + bright reds; skin, hair and the cat are not matched -->
+      <feComponentTransfer in="SourceGraphic" result="lift"><feFuncR type="linear" slope="2.4"/><feFuncG type="linear" slope="2.4"/><feFuncB type="linear" slope="2.4"/></feComponentTransfer>
+      <feColorMatrix in="lift" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  12 -24 12 0 -5.7" result="maskDark"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  15 -27 12 0 -6" result="maskBright"/>
+      <feComposite in="maskDark" in2="maskBright" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="mask"/>
+      <feComposite in="rotb" in2="mask" operator="in" result="m"/>
+      <feComposite in="m" in2="SourceGraphic" operator="over"/>
+    </filter>
+    <filter id="tint-spring" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="hueRotate" values="143" result="rot"/>
+      <feComponentTransfer in="rot" result="rotb"><feFuncR type="linear" slope="1.15"/><feFuncG type="linear" slope="1.15"/><feFuncB type="linear" slope="1.15"/></feComponentTransfer>
+      <!-- mask of the red outfit: dark reds (brightened first) + bright reds; skin, hair and the cat are not matched -->
+      <feComponentTransfer in="SourceGraphic" result="lift"><feFuncR type="linear" slope="2.4"/><feFuncG type="linear" slope="2.4"/><feFuncB type="linear" slope="2.4"/></feComponentTransfer>
+      <feColorMatrix in="lift" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  12 -24 12 0 -5.7" result="maskDark"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  15 -27 12 0 -6" result="maskBright"/>
+      <feComposite in="maskDark" in2="maskBright" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="mask"/>
+      <feComposite in="rotb" in2="mask" operator="in" result="m"/>
+      <feComposite in="m" in2="SourceGraphic" operator="over"/>
+    </filter>
+    <filter id="tint-summer" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="hueRotate" values="41" result="rot"/>
+      <feComponentTransfer in="rot" result="rotb"><feFuncR type="linear" slope="1.55"/><feFuncG type="linear" slope="1.55"/><feFuncB type="linear" slope="1.55"/></feComponentTransfer>
+      <!-- mask of the red outfit: dark reds (brightened first) + bright reds; skin, hair and the cat are not matched -->
+      <feComponentTransfer in="SourceGraphic" result="lift"><feFuncR type="linear" slope="2.4"/><feFuncG type="linear" slope="2.4"/><feFuncB type="linear" slope="2.4"/></feComponentTransfer>
+      <feColorMatrix in="lift" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  12 -24 12 0 -5.7" result="maskDark"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  15 -27 12 0 -6" result="maskBright"/>
+      <feComposite in="maskDark" in2="maskBright" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="mask"/>
+      <feComposite in="rotb" in2="mask" operator="in" result="m"/>
+      <feComposite in="m" in2="SourceGraphic" operator="over"/>
+    </filter>
+    <filter id="tint-autumn" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="hueRotate" values="20" result="rot"/>
+      <feComponentTransfer in="rot" result="rotb"><feFuncR type="linear" slope="1.15"/><feFuncG type="linear" slope="1.15"/><feFuncB type="linear" slope="1.15"/></feComponentTransfer>
+      <!-- mask of the red outfit: dark reds (brightened first) + bright reds; skin, hair and the cat are not matched -->
+      <feComponentTransfer in="SourceGraphic" result="lift"><feFuncR type="linear" slope="2.4"/><feFuncG type="linear" slope="2.4"/><feFuncB type="linear" slope="2.4"/></feComponentTransfer>
+      <feColorMatrix in="lift" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  12 -24 12 0 -5.7" result="maskDark"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  15 -27 12 0 -6" result="maskBright"/>
+      <feComposite in="maskDark" in2="maskBright" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="mask"/>
+      <feComposite in="rotb" in2="mask" operator="in" result="m"/>
+      <feComposite in="m" in2="SourceGraphic" operator="over"/>
+    </filter>
+    </defs>
+  </svg>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+
+  <div class="portfolio-shell">
+    <aside class="profile-card motion-slide">
+      <img class="profile-photo" src="./assets/my.png" alt="R. M. Shaleeka Rashadi Bandara">
+      <p class="profile-name">R.M Shaleeka Rashadi Bandara</p>
+      <p class="profile-role">UI/UX Designer</p>
+      <p class="icon-row muted"><svg width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg> Colombo, Sri Lanka</p>
+      <nav class="social-icons" aria-label="Social media">
+        <a href="https://www.behance.net/shaleekarashadi" aria-label="Behance" target="_blank" rel="noreferrer"><svg width="23" height="23" aria-hidden="true" focusable="false"><use href="#i-behance"/></svg></a>
+        <a href="https://www.linkedin.com/in/shaleeka-bandara-59b4502b6" aria-label="LinkedIn" target="_blank" rel="noreferrer"><svg width="23" height="23" aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg></a>
+        <a href="https://github.com/" aria-label="GitHub" target="_blank" rel="noreferrer"><svg width="23" height="23" aria-hidden="true" focusable="false"><use href="#i-github"/></svg></a>
+      </nav>
+      <p class="profile-copy">Designing meaningful digital experiences through user-centered thinking and creative problem-solving.</p>
+      <div class="availability">
+        <button class="live-status" type="button" aria-label="Currently open to internship opportunities" title="Available now"><span></span></button>
+        <span>Open to UI/UX Internship Opportunities</span>
+      </div>
+      <a class="contact-line" href="mailto:shaleekarashadi@gmail.com"><svg width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>shaleekarashadi@gmail.com</a>
+      <a class="contact-line" href="tel:+94783373256"><svg width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg> +94 783373256</a>
+      <a class="download-button" href="mailto:shaleekarashadi@gmail.com?subject=CV%20request">Request CV <svg width="14" height="14" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></a>
+    </aside>
+
+    <main id="main-content">
+      <header class="site-header motion-fade">
+        <nav aria-label="Primary navigation">
+          <a href="#home" class="active" aria-current="location">Home</a>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
+        </nav>
+        <a class="pill-button pill-button--small" href="#contact">Let's Talk <svg class="arrow-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+      </header>
+
+      <section class="hero section" id="home" data-reveal>
+        <div class="hero-copy">
+          <p class="eyebrow eyebrow--muted hero-stagger hero-stagger--one">Hi! I'm Shaleeka</p>
+          <h1 class="hero-title">
+            <span class="sr-only">The design is mine. Enjoyment is yours.</span>
+            <span class="type-line" aria-hidden="true"><span class="type-base" id="type-first">&nbsp;</span><span id="type-first-rest"></span></span>
+            <span class="type-line type-line--accent" aria-hidden="true" id="type-second">&nbsp;</span>
+          </h1>
+          <p class="lead hero-stagger hero-stagger--two">I'm a Computer Science undergraduate and UI/UX Designer passionate about creating intuitive, accessible and visually engaging digital experiences.</p>
+          <div class="button-row hero-stagger hero-stagger--three">
+            <a class="pill-button" href="#projects">View Projects <svg class="arrow-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            <a class="pill-button pill-button--outline" href="#about">My process <svg class="arrow-icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-ambient" aria-hidden="true">
+            <span class="hero-orbit hero-orbit--one"></span>
+            <span class="hero-orbit hero-orbit--two"></span>
+            <span class="hero-spark hero-spark--one"></span>
+            <span class="hero-spark hero-spark--two"></span>
+          </div>
+          <div class="process-chip process-chip--research" aria-hidden="true">Research</div>
+          <div class="process-chip process-chip--design" aria-hidden="true">Design</div>
+          <div class="process-chip process-chip--test" aria-hidden="true">Test</div>
+          <img class="hero-portrait motion-float" src="./assets/bg char.png" alt="Shaleeka standing with a laptop">
+        </div>
+      </section>
+
+      <section class="section section-padded" id="about" data-reveal>
+        <p class="eyebrow">ABOUT ME</p>
+        <h2 class="script-heading">Thoughtful interfaces for <span>real people</span>.</h2>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>I'm drawn to UI/UX because good design quietly removes friction from people's lives. I start every project by understanding users — their goals, frustrations and context.</p>
+            <p>From research and user flows to polished prototypes, I focus on usability, accessibility and clarity, turning real-world problems into simple, delightful interfaces.</p>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card motion-rise" style="animation-delay:0ms"><strong>4+</strong><span>Case Studies</span></article>
+            <article class="stat-card motion-rise" style="animation-delay:90ms"><strong>UI/UX</strong><span>Design focus</span></article>
+            <article class="stat-card motion-rise" style="animation-delay:180ms"><strong>User</strong><span>Centered approach</span></article>
+            <article class="stat-card motion-rise" style="animation-delay:270ms"><strong>1+</strong><span>Year designing</span></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-padded" id="projects" data-reveal>
+        <div class="projects-heading">
+          <div>
+            <p class="eyebrow">PROJECTS</p>
+            <h2 class="script-heading">Selected work, built with <span>purpose</span>.</h2>
+            <p class="section-intro">A selection of product concepts exploring real user needs, clear flows, and accessible visual systems.</p>
+          </div>
+          <div class="project-pagination">
+            <p id="project-page-label" aria-live="polite">Page 1 of 1</p>
+            <div>
+              <button id="project-prev" type="button" disabled><svg class="pagination-arrow pagination-arrow--previous" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>Previous</button>
+              <button id="project-next" type="button" disabled>Next<svg class="pagination-arrow" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="projects-grid" id="projects-grid" aria-label="Project gallery, page 1"></div>
+      </section>
+
+      <section class="section section-padded skills" id="skills" data-reveal>
+        <p class="eyebrow">SKILLS</p>
+        <h2 class="script-heading">Ideas shaped into <span>experiences</span>.</h2>
+        <p class="section-intro">My process moves from evidence to structure, then from visual direction to testable interaction.</p>
+        <div class="skills-grid">
+          <article class="skill-card" style="transition-delay:0ms"><span class="skill-number">01</span><h3>Research</h3><p>User interviews, competitor analysis and insight synthesis</p></article>
+          <article class="skill-card" style="transition-delay:70ms"><span class="skill-number">02</span><h3>Wireframing</h3><p>Clear user flows and purposeful information architecture</p></article>
+          <article class="skill-card" style="transition-delay:140ms"><span class="skill-number">03</span><h3>UI Design</h3><p>Accessible, expressive interfaces built with strong systems</p></article>
+          <article class="skill-card" style="transition-delay:210ms"><span class="skill-number">04</span><h3>Prototyping</h3><p>Interactive experiences for testing ideas before build</p></article>
+        </div>
+      </section>
+
+      <section class="section section-padded experience" id="experience" data-reveal>
+        <p class="eyebrow">JOURNEY</p>
+        <h2 class="script-heading">Experience</h2>
+        <div class="timeline">
+          <article class="timeline-item motion-rise">
+            <svg class="timeline-dot" width="22" height="20" aria-hidden="true" focusable="false"><use href="#i-dot"/></svg>
+            <p class="timeline-date">Mar 2026 - Sep 2026</p>
+            <div><h3>UI / UX Designer Intern</h3><h4>Sri Lanka Telecom (SLT)</h4><p>Designed and tested interfaces for internal and customer-facing digital products, collaborating with developers and stakeholders.</p></div>
+          </article>
+          <article class="timeline-item motion-rise">
+            <svg class="timeline-dot" width="22" height="20" aria-hidden="true" focusable="false"><use href="#i-dot"/></svg>
+            <p class="timeline-date">May 2025 - Present</p>
+            <div><h3>Freelance UX/UI Designer</h3><h4>Self employed</h4><p>Delivering web and mobile designs for small businesses — from research and wireframes to polished, developer-ready prototypes.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-padded contact" id="contact" data-reveal>
+        <div>
+          <p class="eyebrow">CONTACT</p>
+          <h2 class="script-heading">Have an opportunity in mind?</h2>
+          <p class="contact-copy">I'm always interested in exploring new design challenges and UI/UX opportunities.</p>
+          <img class="contact-illustration" src="./assets/contact.png" alt="Illustration of a woman in a red ninja outfit using a laptop">
+        </div>
+        <form id="contact-form">
+          <label><span>Name</span><input name="name" aria-label="Name" autocomplete="name" placeholder=" " required></label>
+          <label><span>Email</span><input type="email" name="email" aria-label="Email" autocomplete="email" placeholder=" " required></label>
+          <label><span>Message</span><textarea name="message" aria-label="Message" placeholder=" " required></textarea></label>
+          <button class="pill-button form-button" type="submit">Send <svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-send"/></svg></button>
+        </form>
+      </section>
+    </main>
+  </div>
+</body>
 </html>
