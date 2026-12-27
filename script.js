@@ -1,161 +1,42 @@
 /* Shaleeka portfolio interactions — plain JavaScript, no React required. */
 
-const projects = [
-  // Add Behance project links in behanceUrl and edit productType to customize each card.
-  {
-    category: "Mobile app · Villa management",
-    title: "Saama Villas",
-    description: "Centralizes bookings, guest details, and villa operations in one clear mobile flow.",
-    image: "./assets/saama.png",
-    imageClass: "project-image--saama",
-    productType: "App",
-    behanceUrl: "",
-    figmaUrls: [
-      "https://www.figma.com/design/u6G4GMaTWwa2bC1Y16sOX8/saama-villas-app?node-id=205-8212&p=f&t=Sobb54FDOWhBVFKJ-0",
-      "https://www.figma.com/design/u6G4GMaTWwa2bC1Y16sOX8/saama-villas-app?node-id=205-6855&p=f&t=Sobb54FDOWhBVFKJ-0"
-    ]
-  },
-  {
-    category: "E-commerce website",
-    title: "Fashion Store",
-    description: "A focused shopping journey that helps customers discover and compare women’s fashion.",
-    image: "./assets/fashion.png",
-    imageClass: "project-image--fashion",
-    productType: "Web",
-    behanceUrl: "",
-    figmaUrls: []
-  },
-  {
-    category: "Mobile app · Food ordering",
-    title: "SandWish",
-    description: "A customizable ordering flow designed to make choosing and checking out feel effortless.",
-    image: "./assets/sandwish.png",
-    imageClass: "project-image--sandwich",
-    productType: "App",
-    behanceUrl: "",
-    figmaUrls: [
-      "https://www.figma.com/proto/i6xiRScSYhgbErF9YAREUf/Sandwish?node-id=16-190&t=kCfMhzkMwA0vN4Vk-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=77%3A108"
-    ]
-  },
-  {
-    category: "E-commerce mobile app",
-    title: "Giftme Flowers",
-    description: "A mobile gifting concept with a quick, personal flower-selection and checkout journey.",
-    image: "./assets/gift.png",
-    imageClass: "project-image--flowers",
-    productType: "App",
-    behanceUrl: "",
-    figmaUrls: []
-  }
-];
-
-const projectsPerPage = 4;
+const projectsPerPage = 3;
 let currentProjectPage = 0;
 
-function renderProductIcon(project) {
-  return project.productType === "Web"
-    ? '<svg class="product-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
-    : '<svg class="product-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 5h4M11 18.5h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-}
-
-function renderProductType(project) {
-  return `<span class="project-type">${renderProductIcon(project)}<span>${project.productType}</span></span>`;
-}
-
-function renderFigmaLinks(project) {
-  return project.figmaUrls.map((figmaUrl, index) => {
-    let url;
-    try {
-      url = new URL(figmaUrl);
-    } catch (error) {
-      console.error(`Invalid Figma URL for ${project.title}:`, error);
-      return "";
-    }
-
-    if (
-      url.protocol !== "https:" ||
-      (url.hostname !== "figma.com" && !url.hostname.endsWith(".figma.com"))
-    ) {
-      console.error(`Figma URL for ${project.title} must use HTTPS and a figma.com domain.`);
-      return "";
-    }
-
-    const href = url.href.replace(/&/g, "&amp;");
-    const label = `${project.productType}${project.figmaUrls.length > 1 ? ` ${index + 1}` : ""}`;
-    return `<a class="prototype-link" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="View ${project.title} ${label} prototype in Figma (opens in a new tab)">${renderProductIcon(project)}<span>${label}</span></a>`;
-  }).join("");
-}
-
-function renderBehanceLink(project) {
-  if (!project.behanceUrl) return "";
-
-  let url;
-  try {
-    url = new URL(project.behanceUrl);
-  } catch (error) {
-    console.error(`Invalid Behance URL for ${project.title}:`, error);
-    return "";
-  }
-
-  if (
-    url.protocol !== "https:" ||
-    (url.hostname !== "behance.net" && !url.hostname.endsWith(".behance.net"))
-  ) {
-    console.error(`Behance URL for ${project.title} must use HTTPS and a behance.net domain.`);
-    return "";
-  }
-
-  const href = url.href.replace(/&/g, "&amp;");
-  return `<a class="project-behance-link" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="View ${project.title} on Behance (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-behance"/></svg></a>`;
-}
-
-function renderProjects() {
+function setupProjectPagination() {
   const grid = document.querySelector("#projects-grid");
   const pageLabel = document.querySelector("#project-page-label");
   const previousButton = document.querySelector("#project-prev");
   const nextButton = document.querySelector("#project-next");
+  const projectCards = grid?.querySelectorAll(".project-card");
 
-  if (!grid || !pageLabel || !previousButton || !nextButton) return;
+  if (!grid || !pageLabel || !previousButton || !nextButton || !projectCards?.length) return;
 
-  const pageCount = Math.max(1, Math.ceil(projects.length / projectsPerPage));
-  const visibleProjects = projects.slice(
-    currentProjectPage * projectsPerPage,
-    (currentProjectPage + 1) * projectsPerPage
-  );
+  const pageCount = Math.max(1, Math.ceil(projectCards.length / projectsPerPage));
 
-  grid.innerHTML = visibleProjects.map((project) => `
-    <article class="project-card">
-      <div class="project-image-wrap">
-        <img class="${project.imageClass}" src="${project.image}" alt="${project.title} interface preview">
-      </div>
-      <p class="project-category">${project.category}</p>
-      <h3>${project.title}</h3>
-      <p class="project-description">${project.description}</p>
-      <span class="tag">Figma</span>
-      <div class="project-actions">
-        ${project.figmaUrls.length ? renderFigmaLinks(project) : renderProductType(project)}
-        ${renderBehanceLink(project)}
-      </div>
-    </article>
-  `).join("");
+  function showProjectPage() {
+    const firstProject = currentProjectPage * projectsPerPage;
+    projectCards.forEach((card, index) => {
+      card.hidden = index < firstProject || index >= firstProject + projectsPerPage;
+    });
 
-  pageLabel.textContent = `Page ${currentProjectPage + 1} of ${pageCount}`;
-  grid.setAttribute("aria-label", `Project gallery, page ${currentProjectPage + 1}`);
-  previousButton.disabled = currentProjectPage === 0;
-  nextButton.disabled = currentProjectPage >= pageCount - 1;
-}
+    pageLabel.textContent = `Page ${currentProjectPage + 1} of ${pageCount}`;
+    grid.setAttribute("aria-label", `Project gallery, page ${currentProjectPage + 1}`);
+    previousButton.disabled = currentProjectPage === 0;
+    nextButton.disabled = currentProjectPage >= pageCount - 1;
+  }
 
-function setupProjectPagination() {
-  document.querySelector("#project-prev")?.addEventListener("click", () => {
+  previousButton.addEventListener("click", () => {
     currentProjectPage = Math.max(0, currentProjectPage - 1);
-    renderProjects();
+    showProjectPage();
   });
 
-  document.querySelector("#project-next")?.addEventListener("click", () => {
-    const pageCount = Math.max(1, Math.ceil(projects.length / projectsPerPage));
+  nextButton.addEventListener("click", () => {
     currentProjectPage = Math.min(pageCount - 1, currentProjectPage + 1);
-    renderProjects();
+    showProjectPage();
   });
+
+  showProjectPage();
 }
 
 function setupTypewriter() {
@@ -479,7 +360,6 @@ function setupSeasonEffect() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  renderProjects();
   setupProjectPagination();
   setupTypewriter();
   setupScrollEffects();

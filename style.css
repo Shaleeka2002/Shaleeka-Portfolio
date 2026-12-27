@@ -1191,7 +1191,7 @@ main {
 }
 .projects-grid {
   perspective: 1100px;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   margin-top: 22px;
   padding: 8px 0 12px;
@@ -1211,7 +1211,7 @@ main {
   border: 1px solid #43434380;
   border-radius: 16px;
   flex-direction: column;
-  padding: 12px 12px 14px;
+  padding: 16px;
   transition:
     transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.26s,
@@ -1372,7 +1372,7 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: auto;
+  margin-top: 12px;
   display: flex;
 }
 .prototype-link {
